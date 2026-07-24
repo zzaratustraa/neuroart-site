@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Услуги
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container py-5">
+
+        <h1>
+            Услуги
+        </h1>
+
+        <p>
+            Выберите подходящее направление
+            и формат работы.
+        </p>
+
+    </div>
+</section>
+
+<div class="container py-5">
+
+    <div class="mb-4">
+
+        <a
+            class="btn btn-outline-dark"
+            href="{% url 'main:services' %}"
+        >
+            Все услуги
+        </a>
+
+        <a
+            class="btn btn-outline-dark"
+            href="?direction=neuro"
+        >
+            Нейропсихология
+        </a>
+
+        <a
+            class="btn btn-outline-dark"
+            href="?direction=art"
+        >
+            Арт-терапия
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for service in services %}
+
+            <div class="col-md-6 col-lg-4">
+
+                {% include "main/includes/service_card.html" %}
+
+            </div>
+
+        {% empty %}
+
+            <p>
+                Услуги пока не добавлены.
+            </p>
+
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}
+

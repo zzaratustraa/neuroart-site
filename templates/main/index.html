@@ -1,0 +1,317 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    НейроАрт Терапия
+{% endblock %}
+
+{% block content %}
+
+<section class="hero-section py-5">
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <span class="eyebrow">
+                    Психологическая помощь и развитие
+                </span>
+
+                <h1 class="display-4 fw-bold mt-3">
+                    Услышать себя.
+                    <br>
+                    Раскрыть возможности.
+                </h1>
+
+                <p class="lead">
+                    Нейропсихология и арт-терапия
+                    в одном бережном пространстве.
+                </p>
+
+                <a
+                    class="btn btn-primary btn-lg"
+                    href="{% url 'main:services' %}"
+                >
+                    Выбрать услугу
+                </a>
+
+                <a
+                    class="btn btn-outline-dark btn-lg"
+                    href="{% url 'main:specialists' %}"
+                >
+                    Наши специалисты
+                </a>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="row g-3">
+
+                    {% for specialist in specialists|slice:":2" %}
+
+                        <div class="col-6">
+
+                            <a
+                                class="specialist-preview"
+                                href="{{ specialist.get_absolute_url }}"
+                            >
+
+                                {% if specialist.photo %}
+
+                                    <img
+                                        src="{{ specialist.photo.url }}"
+                                        alt="{{ specialist.name }}"
+                                    >
+
+                                {% else %}
+
+                                    <img
+                                        src="{% static 'img/specialist-placeholder.svg' %}"
+                                        alt="{{ specialist.name }}"
+                                    >
+
+                                {% endif %}
+
+                                <h2 class="h5 mt-2">
+                                    {{ specialist.name }}
+                                </h2>
+
+                                <p>
+                                    {{ specialist.get_direction_display }}
+                                </p>
+
+                            </a>
+
+                        </div>
+
+                    {% empty %}
+
+                        <div class="col-6">
+                            <img
+                                class="img-fluid rounded"
+                                src="{% static 'img/specialist-placeholder.svg' %}"
+                                alt="Нейропсихолог"
+                            >
+                        </div>
+
+                        <div class="col-6">
+                            <img
+                                class="img-fluid rounded"
+                                src="{% static 'img/specialist-placeholder.svg' %}"
+                                alt="Арт-терапевт"
+                            >
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="py-5">
+    <div class="container">
+
+        <h2 class="text-center mb-5">
+            Наши направления
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="direction-card neuro-card">
+
+                    <h3>
+                        Нейропсихология
+                    </h3>
+
+                    <p>
+                        Диагностика и коррекция внимания,
+                        памяти, мышления и саморегуляции.
+                    </p>
+
+                    <a
+                        href="{% url 'main:services' %}?direction=neuro"
+                    >
+                        Посмотреть услуги
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="direction-card art-card">
+
+                    <h3>
+                        Арт-терапия
+                    </h3>
+
+                    <p>
+                        Исследование эмоций и внутреннего
+                        состояния через творчество.
+                    </p>
+
+                    <a
+                        href="{% url 'main:services' %}?direction=art"
+                    >
+                        Посмотреть услуги
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="py-5 bg-light">
+    <div class="container">
+
+        <h2 class="text-center mb-4">
+            Пространство и процесс работы
+        </h2>
+
+        <div
+            id="workCarousel"
+            class="carousel slide"
+            data-bs-ride="carousel"
+        >
+
+            <div class="carousel-inner">
+
+                {% for item in carousel_images %}
+
+                    <div
+                        class="carousel-item {% if forloop.first %}active{% endif %}"
+                    >
+
+                        <img
+                            src="{{ item.image.url }}"
+                            class="d-block w-100 carousel-photo"
+                            alt="{{ item.title }}"
+                        >
+
+                        {% if item.title or item.caption %}
+
+                            <div class="carousel-caption">
+
+                                <h3>
+                                    {{ item.title }}
+                                </h3>
+
+                                <p>
+                                    {{ item.caption }}
+                                </p>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="carousel-item active">
+
+                        <div class="carousel-placeholder">
+
+                            <h3>
+                                Фотографии скоро появятся
+                            </h3>
+
+                            <p>
+                                Добавьте их через админ-панель.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <button
+                class="carousel-control-prev"
+                type="button"
+                data-bs-target="#workCarousel"
+                data-bs-slide="prev"
+            >
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+
+            <button
+                class="carousel-control-next"
+                type="button"
+                data-bs-target="#workCarousel"
+                data-bs-slide="next"
+            >
+                <span class="carousel-control-next-icon"></span>
+            </button>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="py-5">
+    <div class="container">
+
+        <h2 class="text-center mb-5">
+            Популярные услуги
+        </h2>
+
+        <div class="row g-4">
+
+            {% for service in services %}
+
+                <div class="col-md-6 col-lg-4">
+                    {% include "main/includes/service_card.html" %}
+                </div>
+
+            {% empty %}
+
+                <p>
+                    Услуги пока не добавлены.
+                </p>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+
+{% if reviews %}
+<section class="py-5 bg-light">
+    <div class="container">
+
+        <h2 class="text-center mb-5">
+            Отзывы клиентов
+        </h2>
+
+        <div class="row g-4">
+
+            {% for review in reviews %}
+
+                <div class="col-md-6 col-lg-4">
+
+                    {% include "main/includes/review_card.html" %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}
+
