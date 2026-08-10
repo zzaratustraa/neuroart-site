@@ -1,64 +1,289 @@
+
 {% extends "base.html" %}
 
 {% block title %}
-    Контакты
+    Контакты — {{ site_settings.site_name }}
 {% endblock %}
 
 {% block content %}
 
-<div class="container py-5">
+<section class="page-hero">
 
-    <h1 class="mb-5">
-        Контакты
-    </h1>
+    <div class="container py-5">
 
-    <div class="row g-4">
+        <span class="eyebrow">
+            Мы рядом
+        </span>
 
-        <div class="col-md-4">
-            <div class="contact-card">
+        <h1 class="display-5 fw-bold mt-2">
+            Контакты
+        </h1>
 
-                <h2 class="h5">
-                    Телефон
-                </h2>
+        <p class="lead text-secondary">
+            Ответим на вопросы, познакомим
+            с форматами работы и поможем
+            выбрать специалиста.
+        </p>
 
-                <a href="tel:+37120000000">
-                    +7(928)068-71-45
-                </a>
+    </div>
+
+</section>
+
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-xl-3">
+
+                <article class="contact-card h-100">
+
+                    <span>
+                        Телефон
+                    </span>
+
+                    <a href="tel:{{ site_settings.phone_href }}">
+                        {{ site_settings.phone }}
+                    </a>
+
+                    <small>
+                        Позвоните или напишите
+                        в мессенджере
+                    </small>
+
+                </article>
 
             </div>
+
+
+            <div class="col-md-6 col-xl-3">
+
+                <article class="contact-card h-100">
+
+                    <span>
+                        Email
+                    </span>
+
+                    <a href="mailto:{{ site_settings.email }}">
+                        {{ site_settings.email }}
+                    </a>
+
+                    <small>
+                        Ответим в течение рабочего дня
+                    </small>
+
+                </article>
+
+            </div>
+
+
+            <div class="col-md-6 col-xl-3">
+
+                <article class="contact-card h-100">
+
+                    <span>
+                        Адрес
+                    </span>
+
+                    <strong>
+                        {{ site_settings.address }}
+                    </strong>
+
+                    <small>
+                        Приём проводится по записи
+                    </small>
+
+                </article>
+
+            </div>
+
+
+            <div class="col-md-6 col-xl-3">
+
+                <article class="contact-card h-100">
+
+                    <span>
+                        Режим работы
+                    </span>
+
+                    <strong>
+                        {{ site_settings.working_hours }}
+                    </strong>
+
+                    <small>
+                        Время встречи согласуем заранее
+                    </small>
+
+                </article>
+
+            </div>
+
         </div>
 
-        <div class="col-md-4">
-            <div class="contact-card">
 
-                <h2 class="h5">
-                    Email
-                </h2>
+        <div class="row g-4 mt-4">
 
-                <a href="mailto:hello@neuroart.example">
-                    fortatachka@mail.ru
-                </a>
+            <div class="col-lg-7">
+
+                <div class="contact-location h-100">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            Как нас найти
+                        </span>
+
+                        <h2 class="h2 mt-2">
+                            {{ site_settings.address }}
+                        </h2>
+
+                        <p class="text-secondary">
+                            Перед визитом дождитесь
+                            подтверждения записи.
+                        </p>
+
+                        {% if site_settings.map_url %}
+
+                            <a
+                                class="btn btn-outline-dark"
+                                href="{{ site_settings.map_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Открыть в Яндекс Картах
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
 
             </div>
-        </div>
 
-        <div class="col-md-4">
-            <div class="contact-card">
 
-                <h2 class="h5">
-                    г.Владикавказ, ул.Леонова 6А
-                </h2>
+            <div class="col-lg-5">
 
-                <p>
-                    Владикавказ, по предварительной записи
-                </p>
+                <div class="contact-socials h-100">
+
+                    <span class="eyebrow">
+                        Напишите нам
+                    </span>
+
+                    <h2 class="h2 mt-2">
+                        Социальные сети
+                    </h2>
+
+                    <p class="text-secondary">
+                        Выберите удобный способ связи.
+                    </p>
+
+                    <div class="d-grid gap-2">
+
+                        {% if site_settings.whatsapp_url %}
+
+                            <a
+                                class="social-contact-link"
+                                href="{{ site_settings.whatsapp_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span>WhatsApp</span>
+                                <b>Написать →</b>
+                            </a>
+
+                        {% endif %}
+
+
+                        {% if site_settings.telegram_url %}
+
+                            <a
+                                class="social-contact-link"
+                                href="{{ site_settings.telegram_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span>Telegram</span>
+                                <b>Перейти →</b>
+                            </a>
+
+                        {% endif %}
+
+
+                        {% if site_settings.instagram_url %}
+
+                            <a
+                                class="social-contact-link"
+                                href="{{ site_settings.instagram_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span>Instagram</span>
+                                <b>Перейти →</b>
+                            </a>
+
+                        {% endif %}
+
+
+                        {% if site_settings.vk_url %}
+
+                            <a
+                                class="social-contact-link"
+                                href="{{ site_settings.vk_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span>ВКонтакте</span>
+                                <b>Перейти →</b>
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
 
             </div>
+
         </div>
 
     </div>
 
-</div>
+</section>
+
+
+<section class="pb-5">
+
+    <div class="container">
+
+        <div class="cta-panel text-center">
+
+            <span class="eyebrow">
+                Первый шаг
+            </span>
+
+            <h2 class="display-6 fw-bold mt-2">
+                Готовы познакомиться?
+            </h2>
+
+            <p class="text-secondary mx-auto">
+                Выберите специалиста и удобное
+                время для первой встречи.
+            </p>
+
+            <a
+                class="btn btn-primary btn-lg"
+                href="{% url 'main:booking' %}"
+            >
+                Записаться на встречу
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
 
 {% endblock %}
-

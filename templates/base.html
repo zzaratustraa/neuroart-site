@@ -1,7 +1,9 @@
 {% load static %}
+
 <!doctype html>
 <html lang="ru">
 <head>
+   
     <meta charset="utf-8">
 
     <meta
@@ -11,14 +13,19 @@
 
     <meta
         name="description"
-        content="Нейропсихология и арт-терапия"
+        content="{{ site_settings.tagline }}"
     >
 
     <title>
         {% block title %}
-            НейроАрт Терапия
+            {{ site_settings.site_name }}
         {% endblock %}
     </title>
+
+    <link
+        rel="preconnect"
+        href="https://cdn.jsdelivr.net"
+    >
 
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -27,38 +34,54 @@
 
     <link
         rel="stylesheet"
-        href="{% static 'css/styles.css' %}"
+        href="{% static 'css/styles.css' %}?v=6"
     >
+
+    <script
+        defer
+        src="{% static 'js/scroll-animations.js' %}?v=6"
+    ></script>
 
     {% block extra_css %}{% endblock %}
 </head>
 
 <body class="d-flex flex-column min-vh-100">
 
-<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
-    <div class="container">
+<nav
+    class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm"
+    aria-label="Основная навигация"
+>
+<a
+    class="navbar-brand d-flex align-items-center gap-3"
+    href="{% url 'main:home' %}"
+>
+    <img
+        src="{% static 'img/logo.svg' %}"
+        width="48"
+        height="48"
+        alt="Эмблема"
+    >
 
-        <a
-            class="navbar-brand"
-            href="{% url 'main:home' %}"
-        >
-            НейроАрт Терапия
-        </a>
+    <span class="brand-text">
+        <strong>Тамара Тибилова</strong>
+        <small>детский гештальт-терапевт</small>
+    </span>
+</a>
 
         <button
             class="navbar-toggler"
             type="button"
             data-bs-toggle="collapse"
-            data-bs-target="#mainMenu"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Открыть меню"
         >
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div
-            class="collapse navbar-collapse"
-            id="mainMenu"
-        >
-            <ul class="navbar-nav ms-auto">
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
 
                 <li class="nav-item">
                     <a
@@ -109,7 +132,7 @@
 
                     <li class="nav-item">
                         <a
-                            class="nav-link"
+                            class="nav-link account-link"
                             href="{% url 'users:profile' %}"
                         >
                             Личный кабинет
@@ -145,7 +168,7 @@
 
                     <li class="nav-item">
                         <a
-                            class="btn btn-primary btn-sm"
+                            class="btn btn-primary btn-sm px-3 ms-lg-1"
                             href="{% url 'users:register' %}"
                         >
                             Регистрация
@@ -161,17 +184,25 @@
 
 
 {% if messages %}
-<div class="container pt-3">
+    <div class="container pt-3">
+        {% for message in messages %}
 
-    {% for message in messages %}
-        <div
-            class="alert alert-{{ message.tags|default:'info' }}"
-        >
-            {{ message }}
-        </div>
-    {% endfor %}
+            <div
+                class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show"
+                role="alert"
+            >
+                {{ message }}
 
-</div>
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Закрыть"
+                ></button>
+            </div>
+
+        {% endfor %}
+    </div>
 {% endif %}
 
 
@@ -183,74 +214,123 @@
 <footer class="site-footer mt-auto">
     <div class="container py-5">
 
-        <div class="row">
+        <div class="row g-4">
 
-            <div class="col-md-6">
-                <h2 class="h5">
-                    НейроАрт Терапия
-                </h2>
+            <div class="col-md-5">
+                <div class="d-flex align-items-center gap-2 mb-3">
 
-                <p>
-                    Бережное пространство для развития,
-                    самопознания и внутренних изменений.
+                    <img
+                        src="{% static 'img/logo.svg' %}"
+                        width="42"
+                        height="42"
+                        alt=""
+                    >
+
+                    <span class="fs-5 fw-semibold">
+                        {{ site_settings.site_name }}
+                    </span>
+                </div>
+
+                <p class="text-secondary mb-0">
+                    {{ site_settings.tagline }}
                 </p>
             </div>
 
-            <div class="col-md-3">
-                <h2 class="h6">Контакты</h2>
-
-                <p>
-                    <a href="tel:+37120000000">
-                        +371 20 000 000
-                    </a>
-                </p>
-
-                <p>
-                    <a href="mailto:hello@neuroart.example">
-                        hello@neuroart.example
-                    </a>
-                </p>
-            </div>
-
-            <div class="col-md-3">
+            <div class="col-6 col-md-3">
                 <h2 class="h6">
-                    Социальные сети
+                    Контакты
                 </h2>
 
-                <a href="#">Telegram</a><br>
-                <a href="#">Instagram</a><br>
-                <a href="#">WhatsApp</a>
+                <ul class="list-unstyled footer-links">
+
+                    <li>
+                        <a href="tel:{{ site_settings.phone_href }}">
+                            {{ site_settings.phone }}
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="mailto:{{ site_settings.email }}">
+                            {{ site_settings.email }}
+                        </a>
+                    </li>
+
+                    <li>
+                        {{ site_settings.address }}
+                    </li>
+
+                </ul>
+            </div>
+
+            <div class="col-6 col-md-4">
+                <h2 class="h6">
+                    Мы в социальных сетях
+                </h2>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    {% if site_settings.telegram_url %}
+                        <a
+                            class="btn btn-outline-secondary btn-sm"
+                            href="{{ site_settings.telegram_url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Telegram
+                        </a>
+                    {% endif %}
+
+                    {% if site_settings.instagram_url %}
+                        <a
+                            class="btn btn-outline-secondary btn-sm"
+                            href="{{ site_settings.instagram_url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Instagram
+                        </a>
+                    {% endif %}
+
+                    {% if site_settings.vk_url %}
+                        <a
+                            class="btn btn-outline-secondary btn-sm"
+                            href="{{ site_settings.vk_url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            ВКонтакте
+                        </a>
+                    {% endif %}
+
+                    <a
+                        class="btn btn-outline-secondary btn-sm"
+                        href="{{ site_settings.whatsapp_url|default:'https://wa.me/79280687145' }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        WhatsApp
+                    </a>
+
+                </div>
             </div>
 
         </div>
 
-        <hr>
+        <hr class="my-4">
 
-        <p>
-            © {% now "Y" %} НейроАрт Терапия
+        <p class="small text-secondary mb-0">
+            &copy; {% now "Y" %}
+            {{ site_settings.site_name }}.
+            Все права защищены.
         </p>
 
     </div>
 </footer>
 
 
-<script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 {% block extra_js %}{% endblock %}
-<li class="nav-item">
-
-    <a
-        class="nav-link"
-        href="{% url 'main:specialists' %}"
-    >
-        Специалисты
-    </a>
-
-</li>
-
 
 </body>
 </html>
-
