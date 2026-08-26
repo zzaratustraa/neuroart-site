@@ -1,0 +1,282 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    Контакты — {{ site_settings.site_name }}
+{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+
+    <div class="container py-5">
+
+        <span class="eyebrow">
+            Мы рядом
+        </span>
+
+        <h1 class="display-5 fw-bold mt-2">
+            Контакты
+        </h1>
+
+        <p class="lead text-secondary">
+            Ответим на вопросы, познакомим
+            с форматами работы и поможем
+            выбрать специалиста.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-xl-3">
+
+                <article class="contact-card h-100">
+
+                    <span>
+                        Телефон
+                    </span>
+
+                    <a href="tel:{{ site_settings.phone_href }}">
+                        {{ site_settings.phone }}
+                    </a>
+
+                    <small>
+                        Позвоните или напишите
+                        в мессенджере
+                    </small>
+
+                </article>
+
+            </div>
+
+
+            <div class="col-md-6 col-xl-3">
+
+                <article class="contact-card h-100">
+
+                    <span>
+                        Email
+                    </span>
+
+                    <a href="mailto:{{ site_settings.email }}">
+                        {{ site_settings.email }}
+                    </a>
+
+                    <small>
+                        Ответим в течение рабочего дня
+                    </small>
+
+                </article>
+
+            </div>
+
+
+            <div class="col-md-6 col-xl-3">
+
+                <article class="contact-card h-100">
+
+                    <span>
+                        Адрес
+                    </span>
+
+                    <strong>
+                        {{ site_settings.address }}
+                    </strong>
+
+                    <small>
+                        Приём проводится по записи
+                    </small>
+
+                </article>
+
+            </div>
+
+
+            <div class="col-md-6 col-xl-3">
+
+                <article class="contact-card h-100">
+
+                    <span>
+                        Режим работы
+                    </span>
+
+                    <strong>
+                        {{ site_settings.working_hours }}
+                    </strong>
+
+                    <small>
+                        Время встречи согласуем заранее
+                    </small>
+
+                </article>
+
+            </div>
+
+        </div>
+
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-lg-7">
+
+                <div class="contact-location h-100">
+    <div>
+        <span class="eyebrow">Как нас найти</span>
+        <h2 class="h2 mt-2">{{ site_settings.address }}</h2>
+        <p class="text-secondary">Перед визитом дождитесь подтверждения записи.</p>
+
+        {% if site_settings.map_url %}
+            <a class="btn btn-outline-dark" href="{{ site_settings.map_url }}" target="_blank" rel="noopener noreferrer">
+                Открыть в Яндекс Картах
+            </a>
+            
+            <!-- Вставляем саму карту вместо пустого места -->
+            <div class="mt-4" style="border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                <iframe src="{{ site_settings.map_url }}" 
+                        width="100%" 
+                        height="350" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+        {% endif %}
+    </div>
+</div>
+
+            </div>
+
+
+            <div class="col-lg-5">
+
+                <div class="contact-socials h-100">
+
+                    <span class="eyebrow">
+                        Напишите нам
+                    </span>
+
+                    <h2 class="h2 mt-2">
+                        Социальные сети
+                    </h2>
+
+                    <p class="text-secondary">
+                        Выберите удобный способ связи.
+                    </p>
+
+                    <div class="d-grid gap-2">
+
+                        {% if site_settings.whatsapp_url %}
+
+                            <a
+                                class="social-contact-link"
+                                href="{{ site_settings.whatsapp_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span>WhatsApp</span>
+                                <b>Написать →</b>
+                            </a>
+
+                        {% endif %}
+
+
+                        {% if site_settings.telegram_url %}
+
+                            <a
+                                class="social-contact-link"
+                                href="{{ site_settings.telegram_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span>Telegram</span>
+                                <b>Перейти →</b>
+                            </a>
+
+                        {% endif %}
+
+
+                        {% if site_settings.instagram_url %}
+
+                            <a
+                                class="social-contact-link"
+                                href="{{ site_settings.instagram_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span>Instagram</span>
+                                <b>Перейти →</b>
+                            </a>
+
+                        {% endif %}
+
+
+                        {% if site_settings.vk_url %}
+
+                            <a
+                                class="social-contact-link"
+                                href="{{ site_settings.vk_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span>ВКонтакте</span>
+                                <b>Перейти →</b>
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="pb-5">
+
+    <div class="container">
+
+        <div class="cta-panel text-center">
+
+            <span class="eyebrow">
+                Первый шаг
+            </span>
+
+            <h2 class="display-6 fw-bold mt-2">
+                Готовы познакомиться?
+            </h2>
+
+            <p class="text-secondary mx-auto">
+                Выберите специалиста и удобное
+                время для первой встречи.
+            </p>
+
+            <a
+                class="btn btn-primary btn-lg"
+                href="{% url 'main:booking' %}"
+            >
+                Записаться на встречу
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

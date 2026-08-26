@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% load static widget_tweaks %}
+
+{% block title %}
+    Онлайн-запись
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <h1 class="mb-4">
+                Онлайн-запись
+            </h1>
+
+            <form
+                method="post"
+                id="booking-form"
+                class="booking-form"
+                data-services-url="{% url 'main:services_api' %}"
+            >
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+
+                {% endif %}
+
+                <fieldset class="booking-step">
+
+                    <legend>
+                        1. Выберите специалиста
+                    </legend>
+
+                    {% render_field form.specialist class="form-select" %}
+
+                    {% for error in form.specialist.errors %}
+                        <div class="text-danger">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </fieldset>
+
+                <fieldset class="booking-step">
+
+                    <legend>
+                        2. Выберите услугу
+                    </legend>
+
+                    {% render_field form.service class="form-select" %}
+
+                    {% for error in form.service.errors %}
+                        <div class="text-danger">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                    <div
+                        id="service-info"
+                        class="service-info mt-3"
+                        hidden
+                    ></div>
+
+                </fieldset>
+
+                <fieldset class="booking-step">
+
+                    <legend>
+                        3. Выберите тип встречи
+                    </legend>
+
+                    {% for value, label in form.appointment_type.field.choices %}
+
+                        <div class="form-check">
+
+                            <input
+                                class="form-check-input"
+                                type="radio"
+                                name="appointment_type"
+                                id="appointment-type-{{ value }}"
+                                value="{{ value }}"
+                                required
+                            >
+
+                            <label
+                                class="form-check-label"
+                                for="appointment-type-{{ value }}"
+                            >
+                                {{ label }}
+
+                                <strong data-price-type="{{ value }}"></strong>
+                            </label>
+
+                        </div>
+
+                    {% endfor %}
+
+                </fieldset>
+
+                <fieldset class="booking-step">
+
+                    <legend>
+                        4. Выберите дату и время
+                    </legend>
+
+                    {% render_field form.appointment_date class="form-control" %}
+
+                    {% for error in form.appointment_date.errors %}
+                        <div class="text-danger">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </fieldset>
+
+                <button
+                    class="btn btn-primary btn-lg w-100"
+                    type="submit"
+                >
+                    Подтвердить запись
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="{% static 'js/booking.js' %}"></script>
+
+{% endblock %}
+

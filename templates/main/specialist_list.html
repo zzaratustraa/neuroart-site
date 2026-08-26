@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    Специалисты
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h1 class="mb-5">
+        Наши специалисты
+    </h1>
+
+    <div class="row g-4">
+
+        {% for specialist in specialists %}
+
+            <div class="col-md-6">
+
+                <article class="specialist-card">
+
+                    {% if specialist.photo %}
+
+                        <img
+                            src="{{ specialist.photo.url }}"
+                            alt="{{ specialist.name }}"
+                        >
+
+                    {% else %}
+
+                        <img
+                            src="{% static 'img/specialist-placeholder.svg' %}"
+                            alt="{{ specialist.name }}"
+                        >
+
+                    {% endif %}
+
+                    <div class="p-4">
+
+                        <p>
+                            {{ specialist.get_direction_display }}
+                        </p>
+
+                        <h2>
+                            {{ specialist.name }}
+                        </h2>
+
+                        <p>
+                            {{ specialist.bio|truncatewords:40 }}
+                        </p>
+
+                        <a
+                            class="btn btn-outline-dark"
+                            href="{{ specialist.get_absolute_url }}"
+                        >
+                            Подробнее
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        {% empty %}
+
+            <p>
+                Специалисты пока не добавлены.
+            </p>
+
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

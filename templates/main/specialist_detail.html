@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ specialist.name }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row g-5">
+
+        <div class="col-lg-5">
+
+            {% if specialist.photo %}
+
+                <img
+                    class="img-fluid rounded"
+                    src="{{ specialist.photo.url }}"
+                    alt="{{ specialist.name }}"
+                >
+
+            {% else %}
+
+                <img
+                    class="img-fluid rounded"
+                    src="{% static 'img/specialist-placeholder.svg' %}"
+                    alt="{{ specialist.name }}"
+                >
+
+            {% endif %}
+
+        </div>
+
+        <div class="col-lg-7">
+
+            <p>
+                {{ specialist.get_direction_display }}
+            </p>
+
+            <h1>
+                {{ specialist.name }}
+            </h1>
+
+            <div class="lead">
+                {{ specialist.bio|linebreaks }}
+            </div>
+
+            <a
+                class="btn btn-primary"
+                href="{% url 'main:booking' %}?specialist={{ specialist.pk }}"
+            >
+                Записаться
+            </a>
+
+        </div>
+
+    </div>
+
+    <h2 class="mt-5">
+        Услуги специалиста
+    </h2>
+
+    <div class="row g-4 mt-2">
+
+        {% for service in specialist.services.all %}
+
+            {% if service.is_active %}
+
+                <div class="col-md-6 col-lg-4">
+                    {% include "main/includes/service_card.html" %}
+                </div>
+
+            {% endif %}
+
+        {% empty %}
+
+            <p>
+                Услуги пока не добавлены.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+
+
+

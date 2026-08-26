@@ -1,0 +1,38 @@
+<article class="service-card h-100">
+
+    <span class="service-type">
+        {{ service.get_service_type_display }}
+    </span>
+
+    <h3 class="h4 mt-3">
+        {{ service.name }}
+    </h3>
+
+    <p>
+        {{ service.description|truncatewords:25 }}
+    </p>
+
+    <p>
+        Специалист:
+        <strong>
+            {{ service.specialist.name }}
+        </strong>
+    </p>
+
+    <p>
+        Длительность:
+        {{ service.duration_minutes }} минут
+    </p>
+
+    <p class="fs-5 fw-bold">
+        {{ service.base_price|floatformat:2 }} ₽
+    </p>
+
+    <a
+        class="btn btn-outline-dark"
+        href="{{ service.get_absolute_url }}"
+    >
+        Подробнее
+    </a>
+
+</article>

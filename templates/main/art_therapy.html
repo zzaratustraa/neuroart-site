@@ -1,0 +1,39 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}
+    Арт-терапия — НейроАрт
+{% endblock %}
+
+{% block content %}
+
+<section class="art-hero py-5">
+    <div class="container py-lg-5">
+
+        <span class="eyebrow">
+            Творчество и самопознание
+        </span>
+
+        <h1 class="display-4 fw-bold mt-3">
+            Арт-терапия
+        </h1>
+
+        <p class="lead text-secondary mt-4">
+            Бережная работа с эмоциями и внутренним
+            состоянием через творческий процесс.
+            Художественные навыки не требуются.
+        </p>
+
+        <a
+            href="{% url 'main:services' %}?direction=art"
+            class="btn btn-primary btn-lg mt-3"
+        >
+            Посмотреть услуги
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}
+

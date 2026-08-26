@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Личный кабинет
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h1>
+        Здравствуйте,
+        {{ user.first_name|default:user.username }}!
+    </h1>
+
+    <div class="profile-summary my-4">
+
+        <p>
+            <strong>Имя:</strong>
+            {{ user.first_name|default:"Не указано" }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ user.email|default:"Не указан" }}
+        </p>
+
+        <p>
+            <strong>Телефон:</strong>
+            {{ user.profile.phone|default:"Не указан" }}
+        </p>
+
+        <a
+            class="btn btn-outline-dark"
+            href="{% url 'users:profile_edit' %}"
+        >
+            Редактировать профиль
+        </a>
+
+    </div>
+
+    <div class="d-flex justify-content-between">
+
+        <h2>
+            Будущие записи
+        </h2>
+
+        <a
+            class="btn btn-primary"
+            href="{% url 'main:booking' %}"
+        >
+            Новая запись
+        </a>
+
+    </div>
+
+    <div class="table-responsive mt-3">
+
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Специалист</th>
+                    <th>Услуга</th>
+                    <th>Тип</th>
+                    <th>Статус</th>
+                    <th>Цена</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for appointment in future_appointments %}
+
+                    <tr>
+
+                        <td>
+                            {{ appointment.appointment_date|date:"d.m.Y H:i" }}
+                        </td>
+
+                        <td>
+                            {{ appointment.specialist.name }}
+                        </td>
+
+                        <td>
+                            {{ appointment.service.name }}
+                        </td>
+
+                        <td>
+                            {{ appointment.get_appointment_type_display }}
+                        </td>
+
+                        <td>
+                            {{ appointment.get_status_display }}
+                        </td>
+
+                        <td>
+                            {{ appointment.price_at_booking|floatformat:2 }}
+                            €
+                        </td>
+
+                        <td>
+
+                            {% if appointment.status != "cancelled" %}
+
+                                <form
+                                    method="post"
+                                    action="{% url 'main:cancel_appointment' appointment.pk %}"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        class="btn btn-sm btn-outline-danger"
+                                        type="submit"
+                                    >
+                                        Отменить
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="7">
+                            Будущих записей нет.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <h2 class="mt-5">
+        Архив
+    </h2>
+
+    <div class="table-responsive">
+
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Специалист</th>
+                    <th>Услуга</th>
+                    <th>Тип</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for appointment in past_appointments %}
+
+                    <tr>
+
+                        <td>
+                            {{ appointment.appointment_date|date:"d.m.Y H:i" }}
+                        </td>
+
+                        <td>
+                            {{ appointment.specialist.name }}
+                        </td>
+
+                        <td>
+                            {{ appointment.service.name }}
+                        </td>
+
+                        <td>
+                            {{ appointment.get_appointment_type_display }}
+                        </td>
+
+                        <td>
+                            {{ appointment.get_status_display }}
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="5">
+                            Архив пока пуст.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
+

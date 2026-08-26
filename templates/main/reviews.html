@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load widget_tweaks %}
+
+{% block title %}
+    Отзывы
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="row g-5 align-items-start">
+
+        <!-- ЛЕВАЯ КОЛОНКА: СПИСОК ОТЗЫВОВ -->
+        <div class="col-lg-7">
+            <h1 class="display-5 fw-bold mb-4">Отзывы</h1>
+            
+            {% for review in reviews %}
+                <div class="mb-4">
+                    {% include "main/includes/review_card.html" %}
+                </div>
+            {% empty %}
+                <div class="alert alert-light border rounded-3">
+                    Отзывов пока нет.
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА: ФОРМА -->
+        <div class="col-lg-5">
+            <div class="card border-0 shadow rounded-4 p-4 bg-light">
+                <h2 class="h4 fw-bold mb-4">Оставить отзыв</h2>
+                
+                {% if user.is_authenticated %}
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+    <label class="form-label fw-semibold">Оценка</label>
+    <div class="rating-input">
+        {% for i in "54321" %}
+            <input type="radio" name="rating" id="star{{ i }}" value="{{ i }}" {% if form.rating.value == i|add:0 %}checked{% endif %}>
+            <label for="star{{ i }}">★</label>
+        {% endfor %}
+    </div>
+    {% for error in form.rating.errors %}
+        <div class="text-danger small mt-1">{{ error }}</div>
+    {% endfor %}
+</div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Текст отзыва</label>
+                            {% render_field form.text class="form-control" rows="4" placeholder="Расскажите о вашем опыте..." %}
+                            
+                            {% for error in form.text.errors %}
+                                <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <button class="btn btn-primary w-100" type="submit">
+                            Опубликовать
+                        </button>
+                    </form>
+
+                {% else %}
+                    <p class="text-secondary">Чтобы оставить отзыв, необходимо войти.</p>
+                    <a class="btn btn-primary w-100" href="{% url 'users:login' %}?next={{ request.path }}">
+                        Войти
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
