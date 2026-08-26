@@ -1322,6 +1322,7 @@ a {
     .navbar .navbar-brand {
         gap: 9px !important;
     }
+<<<<<<< HEAD
 }
 .sticky-top {
     z-index: 1000; /* Делаем ниже, чем у шапки (обычно у шапки z-index: 1030) */
@@ -1344,4 +1345,6 @@ a {
 .rating-input label:hover,
 .rating-input label:hover ~ label {
     color: #ffc107;
+=======
+>>>>>>> 155416ae4134da1359fbc9c62c42e06073423327
 }

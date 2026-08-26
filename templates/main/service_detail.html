@@ -8,13 +8,18 @@
 
 <div class="container py-5">
 
+<<<<<<< HEAD
     <!-- Кнопка "Назад" -->
     <a href="{% url 'main:services' %}" class="text-decoration-none text-secondary">
+=======
+    <a href="{% url 'main:services' %}">
+>>>>>>> 155416ae4134da1359fbc9c62c42e06073423327
         ← Все услуги
     </a>
 
     <div class="row mt-4 g-5">
 
+<<<<<<< HEAD
         <!-- Левая колонка: Описание -->
         <div class="col-lg-7">
             <span class="badge rounded-pill text-bg-light border px-3 py-2 mb-3">
@@ -92,9 +97,95 @@
                     Мы свяжемся с вами для подтверждения
                 </p>
             </div>
+=======
+        <div class="col-lg-7">
+
+            <span class="service-type">
+                {{ service.get_service_type_display }}
+            </span>
+
+            <h1 class="mt-3">
+                {{ service.name }}
+            </h1>
+
+            <p class="lead">
+                {{ service.description|linebreaksbr }}
+            </p>
+
+            <h2 class="h4 mt-4">
+                Специалист
+            </h2>
+
+            <a href="{{ service.specialist.get_absolute_url }}">
+                {{ service.specialist.name }}
+            </a>
+
+        </div>
+
+        <div class="col-lg-5">
+
+            <div class="booking-summary">
+
+                <h2 class="h4">
+                    Стоимость
+                </h2>
+
+                <p>
+                    Основная встреча:
+                    <strong>
+                        {{ service.base_price|floatformat:2 }} €
+                    </strong>
+                </p>
+
+                <p>
+                    Пробная встреча:
+                    <strong>
+                        {{ service.trial_price|default_if_none:service.base_price|floatformat:2 }}
+                        €
+                    </strong>
+                </p>
+
+                <p>
+                    Длительность:
+                    {{ service.duration_minutes }} минут
+                </p>
+
+                <a
+                    class="btn btn-primary w-100"
+                    href="{% url 'main:booking' %}?service={{ service.pk }}"
+                >
+                    Записаться
+                </a>
+
+            </div>
+
+>>>>>>> 155416ae4134da1359fbc9c62c42e06073423327
         </div>
 
     </div>
 </div>
+<<<<<<< HEAD
 
 {% endblock %}
+=======
+<div>
+    <dt>Основная встреча</dt>
+
+    <dd>
+        {{ service.base_price|floatformat:0 }} ₽
+    </dd>
+</div>
+
+<div>
+    <dt>Пробная встреча</dt>
+
+    <dd>
+        {{ service.trial_price|default_if_none:service.base_price|floatformat:0 }}
+        ₽
+    </dd>
+</div>
+
+{% endblock %}
+
+
+>>>>>>> 155416ae4134da1359fbc9c62c42e06073423327
