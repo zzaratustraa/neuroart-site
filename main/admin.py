@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib import admin, messages
+from .forms import ServiceForm
 from django.contrib.admin.widgets import (
     AdminSplitDateTime,
 )
@@ -13,15 +14,13 @@ from .models import (
     Specialist,
 )
 
-
 # -------------------------
 # НАСТРОЙКИ САЙТА
 # -------------------------
 
+
 @admin.register(SiteSettings)
-class SiteSettingsAdmin(
-    admin.ModelAdmin
-):
+class SiteSettingsAdmin(admin.ModelAdmin):
     fieldsets = (
         (
             "Основная информация",
@@ -75,10 +74,9 @@ class SiteSettingsAdmin(
 # СПЕЦИАЛИСТЫ
 # -------------------------
 
+
 @admin.register(Specialist)
-class SpecialistAdmin(
-    admin.ModelAdmin
-):
+class SpecialistAdmin(admin.ModelAdmin):
     list_display = (
         "name",
         "direction",
@@ -111,10 +109,11 @@ class SpecialistAdmin(
 # УСЛУГИ
 # -------------------------
 
+
 @admin.register(Service)
-class ServiceAdmin(
-    admin.ModelAdmin
-):
+class ServiceAdmin(admin.ModelAdmin):
+    form = ServiceForm
+
     list_display = (
         "name",
         "specialist",
@@ -143,9 +142,7 @@ class ServiceAdmin(
         "specialist__name",
     )
 
-    autocomplete_fields = (
-        "specialist",
-    )
+    autocomplete_fields = ("specialist",)
 
     ordering = (
         "order",
@@ -153,82 +150,49 @@ class ServiceAdmin(
     )
 
 
-# -------------------------
-# ФОРМА ЗАПИСИ В АДМИНКЕ
-# -------------------------
 
-class AppointmentAdminForm(
-    forms.ModelForm
-):
+
+class AppointmentAdminForm(forms.ModelForm):
     class Meta:
         model = Appointment
         fields = "__all__"
 
-        widgets = {
-            "appointment_date": (
-                AdminSplitDateTime()
-            )
-        }
+        widgets = {"appointment_date": (AdminSplitDateTime())}
 
 
 # -------------------------
 # ДЕЙСТВИЯ С ЗАПИСЯМИ
 # -------------------------
 
-@admin.action(
-    description=(
-        "Подтвердить выбранные записи"
-    )
-)
+
+@admin.action(description=("Подтвердить выбранные записи"))
 def confirm_appointments(
     modeladmin,
     request,
     queryset,
 ):
-    updated = (
-        queryset
-        .exclude(
-            status=(
-                Appointment.Status.CANCELLED
-            )
-        )
-        .update(
-            status=(
-                Appointment.Status.CONFIRMED
-            )
-        )
+    updated = queryset.exclude(status=(Appointment.Status.CANCELLED)).update(
+        status=(Appointment.Status.CONFIRMED)
     )
 
     modeladmin.message_user(
         request,
-        (
-            f"Подтверждено записей: "
-            f"{updated}."
-        ),
+        (f"Подтверждено записей: " f"{updated}."),
         level=messages.SUCCESS,
     )
 
 
-@admin.action(
-    description=(
-        "Отменить выбранные записи"
-    )
-)
+@admin.action(description=("Отменить выбранные записи"))
 def cancel_appointments(
     modeladmin,
     request,
     queryset,
 ):
-    updated = queryset.update(
-        status=Appointment.Status.CANCELLED
-    )
+    updated = queryset.update(status=Appointment.Status.CANCELLED)
 
     modeladmin.message_user(
         request,
-        (
-            f"Отменено записей: "
-            f"{updated}."
-        ),
+        (f"Отменено записей: " f"{updated}."),
         level=messages.WARNING,
     )
 
@@ -237,10 +201,9 @@ def cancel_appointments(
 # ЗАПИСИ КЛИЕНТОВ
 # -------------------------
 
+
 @admin.register(Appointment)
-class AppointmentAdmin(
-    admin.ModelAdmin
-):
+class AppointmentAdmin(admin.ModelAdmin):
     form = AppointmentAdminForm
 
     list_display = (
@@ -284,9 +247,7 @@ class AppointmentAdmin(
 
     date_hierarchy = "appointment_date"
 
-    ordering = (
-        "-appointment_date",
-    )
+    ordering = ("-appointment_date",)
 
     actions = (
         confirm_appointments,
@@ -298,10 +259,9 @@ class AppointmentAdmin(
 # ОТЗЫВЫ
 # -------------------------
 
+
 @admin.register(Review)
-class ReviewAdmin(
-    admin.ModelAdmin
-):
+class ReviewAdmin(admin.ModelAdmin):
     list_display = (
         "author",
         "rating",
@@ -319,23 +279,18 @@ class ReviewAdmin(
         "text",
     )
 
-    readonly_fields = (
-        "created_at",
-    )
+    readonly_fields = ("created_at",)
 
-    ordering = (
-        "-created_at",
-    )
+    ordering = ("-created_at",)
 
 
 # -------------------------
 # ФОТОГРАФИИ КАРУСЕЛИ
 # -------------------------
 
+
 @admin.register(CarouselImage)
-class CarouselImageAdmin(
-    admin.ModelAdmin
-):
+class CarouselImageAdmin(admin.ModelAdmin):
     list_display = (
         "title",
         "placement",
@@ -364,15 +319,8 @@ class CarouselImageAdmin(
 # НАЗВАНИЯ АДМИН-ПАНЕЛИ
 # -------------------------
 
-admin.site.site_header = (
-    "НейроАрт Терапия — управление"
-)
+admin.site.site_header = "НейроАрт Терапия — управление"
 
-admin.site.site_title = (
-    "НейроАрт"
-)
+admin.site.site_title = "НейроАрт"
 
-admin.site.index_title = (
-    "Панель управления"
-)
-
+admin.site.index_title = "Панель управления"

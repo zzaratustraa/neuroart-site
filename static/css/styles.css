@@ -76,7 +76,7 @@ a {
 
 /* Анимация появления секций */
 
-.reveal-enabled .reveal-section > .container {
+.reveal-enabled .reveal-section>.container {
     filter: blur(8px);
     opacity: 0;
     transform: translateY(85px) scale(0.95);
@@ -92,9 +92,7 @@ a {
         transform;
 }
 
-.reveal-enabled
-.reveal-section.is-visible
-> .container {
+.reveal-enabled .reveal-section.is-visible>.container {
     filter: blur(0);
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -102,9 +100,7 @@ a {
 
 /* Последовательное появление карточек */
 
-.reveal-enabled
-[data-reveal-stagger]
-> * {
+.reveal-enabled [data-reveal-stagger]>* {
     opacity: 0;
     transform: translateY(45px) scale(0.96);
 
@@ -119,10 +115,7 @@ a {
         transform;
 }
 
-.reveal-enabled
-.reveal-section.is-visible
-[data-reveal-stagger]
-> * {
+.reveal-enabled .reveal-section.is-visible [data-reveal-stagger]>* {
     opacity: 1;
     transform: translateY(0) scale(1);
 }
@@ -152,12 +145,10 @@ a {
 
 .hero-section {
     background:
-        linear-gradient(
-            130deg,
+        linear-gradient(130deg,
             #fbf8f2 0%,
             #ffffff 58%,
-            #f0eaf4 100%
-        );
+            #f0eaf4 100%);
 
     overflow: hidden;
 }
@@ -176,14 +167,10 @@ a {
     background: #ffffff;
 
     border-radius:
-        180px
-        180px
-        24px
-        24px;
+        180px 180px 24px 24px;
 
     box-shadow:
-        0 24px 60px
-        rgba(51, 42, 38, 0.13);
+        0 24px 60px rgba(51, 42, 38, 0.13);
 
     color: var(--ink);
     overflow: hidden;
@@ -243,8 +230,7 @@ a {
 
 .direction-card:hover {
     box-shadow:
-        0 20px 45px
-        rgba(57, 70, 63, 0.12);
+        0 20px 45px rgba(57, 70, 63, 0.12);
 
     transform: translateY(-5px);
 }
@@ -291,9 +277,7 @@ a {
  * Всплывают только две цветные карточки.
  */
 
-.reveal-enabled
-.reveal-section.directions-section
-> .container {
+.reveal-enabled .reveal-section.directions-section>.container {
     filter: none;
     opacity: 1;
     transform: none;
@@ -301,9 +285,7 @@ a {
 
 /* Начальное состояние цветных карточек */
 
-.reveal-enabled
-.directions-grid
-> .direction-reveal {
+.reveal-enabled .directions-grid>.direction-reveal {
     filter: blur(8px);
     opacity: 0;
     transform: translateY(90px) scale(0.94);
@@ -319,24 +301,17 @@ a {
         transform;
 }
 
-.reveal-enabled
-.directions-grid
-> .direction-reveal-first {
+.reveal-enabled .directions-grid>.direction-reveal-first {
     transition-delay: 0.15s;
 }
 
-.reveal-enabled
-.directions-grid
-> .direction-reveal-second {
+.reveal-enabled .directions-grid>.direction-reveal-second {
     transition-delay: 0.38s;
 }
 
 /* Конечное состояние цветных карточек */
 
-.reveal-enabled
-.reveal-section.is-visible
-.directions-grid
-> .direction-reveal {
+.reveal-enabled .reveal-section.is-visible .directions-grid>.direction-reveal {
     filter: blur(0);
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -352,20 +327,16 @@ a {
 
 .carousel-empty {
     background:
-        linear-gradient(
-            135deg,
+        linear-gradient(135deg,
             #527164,
-            #8a768f
-        );
+            #8a768f);
 }
 
 .carousel-caption {
     background:
-        linear-gradient(
-            90deg,
+        linear-gradient(90deg,
             rgba(23, 25, 27, 0.78),
-            rgba(23, 25, 27, 0.1)
-        );
+            rgba(23, 25, 27, 0.1));
 
     border-radius: 18px;
     bottom: 2rem;
@@ -399,8 +370,7 @@ a {
     border-color: var(--sage);
 
     box-shadow:
-        0 16px 35px
-        rgba(57, 70, 63, 0.09);
+        0 16px 35px rgba(57, 70, 63, 0.09);
 
     transform: translateY(-4px);
 }
@@ -453,11 +423,9 @@ a {
 
 .cta-panel {
     background:
-        linear-gradient(
-            125deg,
+        linear-gradient(125deg,
             #e0ebe4,
-            #f5e4db
-        );
+            #f5e4db);
 
     border-radius: 36px;
     padding: clamp(2.5rem, 7vw, 5rem);
@@ -505,7 +473,7 @@ a {
     position: relative;
 }
 
-.specialist-card > img {
+.specialist-card>img {
     aspect-ratio: 4 / 3;
     object-fit: cover;
     width: 100%;
@@ -515,10 +483,7 @@ a {
     background: var(--cream);
 
     border-radius:
-        200px
-        200px
-        32px
-        32px;
+        200px 200px 32px 32px;
 
     overflow: hidden;
 }
@@ -544,7 +509,7 @@ a {
     width: 64px;
 }
 
-.specialist-mini > span {
+.specialist-mini>span {
     display: flex;
     flex-direction: column;
 }
@@ -586,8 +551,7 @@ a {
     border-radius: 30px;
 
     box-shadow:
-        0 20px 50px
-        rgba(45, 50, 48, 0.07);
+        0 20px 50px rgba(45, 50, 48, 0.07);
 
     padding: clamp(1.5rem, 5vw, 3rem);
 }
@@ -632,7 +596,7 @@ a {
     position: absolute;
 }
 
-.meeting-type > span {
+.meeting-type>span {
     border: 2px solid #e4e1db;
     border-radius: 18px;
     cursor: pointer;
@@ -654,15 +618,14 @@ a {
     padding-top: 0.6rem;
 }
 
-.meeting-type input:checked + span {
+.meeting-type input:checked+span {
     background: #f2f7f4;
     border-color: var(--sage-dark);
 }
 
-.meeting-type input:focus-visible + span {
+.meeting-type input:focus-visible+span {
     box-shadow:
-        0 0 0 0.25rem
-        rgba(82, 113, 100, 0.25);
+        0 0 0 0.25rem rgba(82, 113, 100, 0.25);
 }
 
 .service-info {
@@ -693,7 +656,7 @@ a {
 }
 
 .rating-input label:has(~ input:checked),
-.rating-input input:checked + label {
+.rating-input input:checked+label {
     color: #d6a63c;
 }
 
@@ -743,7 +706,7 @@ a {
     border-radius: 20px;
 }
 
-.appointment-table > :not(caption) > * > * {
+.appointment-table> :not(caption)>*>* {
     padding: 1rem;
 }
 
@@ -792,7 +755,7 @@ a {
     padding: 2rem;
 }
 
-.contact-card > span {
+.contact-card>span {
     color: var(--sage-dark);
     font-size: 0.78rem;
     font-weight: 800;
@@ -827,11 +790,9 @@ a {
     align-items: center;
 
     background:
-        linear-gradient(
-            135deg,
+        linear-gradient(135deg,
             #dce8e1,
-            #f6dfd3
-        );
+            #f6dfd3);
 
     border-radius: 30px;
     display: flex;
@@ -845,11 +806,9 @@ a {
     align-items: flex-end;
 
     background:
-        linear-gradient(
-            135deg,
+        linear-gradient(135deg,
             #dce8e1,
-            #f6dfd3
-        );
+            #f6dfd3);
 
     border-radius: 28px;
     display: flex;
@@ -857,7 +816,7 @@ a {
     padding: clamp(2rem, 5vw, 3.5rem);
 }
 
-.contact-location > div {
+.contact-location>div {
     max-width: 590px;
 }
 
@@ -894,8 +853,7 @@ a {
     border-color: var(--sage-dark);
 
     box-shadow:
-        0 10px 24px
-        rgba(57, 70, 63, 0.08);
+        0 10px 24px rgba(57, 70, 63, 0.08);
 
     color: var(--ink);
     transform: translateX(4px);
@@ -912,7 +870,7 @@ a {
     gap: 0.85rem;
 }
 
-.social-contact-name > span:last-child {
+.social-contact-name>span:last-child {
     display: flex;
     flex-direction: column;
 }
@@ -949,11 +907,9 @@ a {
 
 .social-instagram {
     background:
-        linear-gradient(
-            135deg,
+        linear-gradient(135deg,
             #8a62a7,
-            #cf7767
-        );
+            #cf7767);
 }
 
 .social-vk {
@@ -964,12 +920,10 @@ a {
 
 .art-hero {
     background:
-        linear-gradient(
-            135deg,
+        linear-gradient(135deg,
             #fff8f1 0%,
             #f5e4dd 48%,
-            #e7dff0 100%
-        );
+            #e7dff0 100%);
 
     overflow: hidden;
 }
@@ -1040,7 +994,7 @@ a {
     padding: 2rem;
 }
 
-.art-benefit > span {
+.art-benefit>span {
     color: var(--terracotta);
     display: block;
     font-size: 0.82rem;
@@ -1057,11 +1011,9 @@ a {
 
 .art-carousel-empty {
     background:
-        linear-gradient(
-            135deg,
+        linear-gradient(135deg,
             #bf806a,
-            #776786
-        );
+            #776786);
 
     height: clamp(360px, 56vw, 620px);
 }
@@ -1122,54 +1074,38 @@ a {
         min-width: 760px;
     }
 
-    .reveal-enabled
-    .reveal-section
-    > .container {
+    .reveal-enabled .reveal-section>.container {
         transform: translateY(55px) scale(0.97);
     }
 
-    .reveal-enabled
-    .reveal-section.is-visible
-    > .container {
+    .reveal-enabled .reveal-section.is-visible>.container {
         transform: translateY(0) scale(1);
     }
 
-    .reveal-enabled
-    .reveal-section.directions-section
-    > .container {
+    .reveal-enabled .reveal-section.directions-section>.container {
         filter: none;
         opacity: 1;
         transform: none;
     }
 
-    .reveal-enabled
-    .directions-grid
-    > .direction-reveal {
+    .reveal-enabled .directions-grid>.direction-reveal {
         transform: translateY(65px) scale(0.96);
     }
 
-    .reveal-enabled
-    .reveal-section.is-visible
-    .directions-grid
-    > .direction-reveal {
+    .reveal-enabled .reveal-section.is-visible .directions-grid>.direction-reveal {
         transform: translateY(0) scale(1);
     }
 }
+
 /* Отключение анимации, если пользователь
    выбрал уменьшение движения в системе */
 
 @media (prefers-reduced-motion: reduce) {
-    .reveal-enabled
-    .reveal-section
-    > .container,
+    .reveal-enabled .reveal-section>.container,
 
-    .reveal-enabled
-    [data-reveal-stagger]
-    > *,
+    .reveal-enabled [data-reveal-stagger]>*,
 
-    .reveal-enabled
-    .directions-grid
-    > .direction-reveal {
+    .reveal-enabled .directions-grid>.direction-reveal {
         filter: none;
         opacity: 1;
         transform: none;
@@ -1262,7 +1198,7 @@ a {
     .navbar .navbar-collapse {
         margin-top: 8px;
         border-top: 1px solid #f1dce1;
-    } 
+    }
 }
 
 /* Название специалиста */
@@ -1322,29 +1258,32 @@ a {
     .navbar .navbar-brand {
         gap: 9px !important;
     }
-<<<<<<< HEAD
 }
+
 .sticky-top {
-    z-index: 1000; /* Делаем ниже, чем у шапки (обычно у шапки z-index: 1030) */
+    z-index: 1000;
+    /* Делаем ниже, чем у шапки (обычно у шапки z-index: 1030) */
 }
+
 .rating-input {
     display: flex;
     flex-direction: row-reverse;
     justify-content: flex-end;
 }
+
 .rating-input input {
     display: none;
 }
+
 .rating-input label {
     font-size: 2rem;
     color: #ddd;
     cursor: pointer;
     margin-right: 5px;
 }
-.rating-input input:checked ~ label,
+
+.rating-input input:checked~label,
 .rating-input label:hover,
-.rating-input label:hover ~ label {
+.rating-input label:hover~label {
     color: #ffc107;
-=======
->>>>>>> 155416ae4134da1359fbc9c62c42e06073423327
 }

@@ -19,26 +19,18 @@ class BookingForm(forms.Form):
     service = forms.ModelChoiceField(
         label="Услуга",
         queryset=Service.objects.none(),
-        empty_label=(
-            "Сначала выберите специалиста"
-        ),
+        empty_label=("Сначала выберите специалиста"),
     )
 
     appointment_type = forms.ChoiceField(
         label="Тип встречи",
-        choices=(
-            Appointment
-            .AppointmentType
-            .choices
-        ),
+        choices=(Appointment.AppointmentType.choices),
         widget=forms.RadioSelect,
     )
 
     appointment_date = forms.DateTimeField(
         label="Дата и время",
-        input_formats=(
-            "%Y-%m-%dT%H:%M",
-        ),
+        input_formats=("%Y-%m-%dT%H:%M",),
         widget=forms.DateTimeInput(
             attrs={
                 "type": "datetime-local",
@@ -56,86 +48,49 @@ class BookingForm(forms.Form):
     ):
         super().__init__(*args, **kwargs)
 
-        self.fields[
-            "specialist"
-        ].queryset = Specialist.objects.filter(
-            is_active=True
-        )
+        self.fields["specialist"].queryset = Specialist.objects.filter(is_active=True)
 
         selected_id = specialist_id
 
         if self.is_bound:
-            selected_id = self.data.get(
-                "specialist"
-            )
+            selected_id = self.data.get("specialist")
 
         try:
-            selected_id = (
-                int(selected_id)
-                if selected_id
-                else None
-            )
+            selected_id = int(selected_id) if selected_id else None
         except (TypeError, ValueError):
             selected_id = None
 
         if selected_id:
-            self.fields[
-                "service"
-            ].queryset = Service.objects.filter(
+            self.fields["service"].queryset = Service.objects.filter(
                 specialist_id=selected_id,
                 is_active=True,
-            ).select_related(
-                "specialist"
-            )
+            ).select_related("specialist")
 
-        minimum_date = (
-            timezone.localtime()
-            .strftime("%Y-%m-%dT%H:%M")
-        )
+        minimum_date = timezone.localtime().strftime("%Y-%m-%dT%H:%M")
 
-        self.fields[
-            "appointment_date"
-        ].widget.attrs["min"] = minimum_date
+        self.fields["appointment_date"].widget.attrs["min"] = minimum_date
 
     def clean_appointment_date(self):
-        appointment_date = self.cleaned_data[
-            "appointment_date"
-        ]
+        appointment_date = self.cleaned_data["appointment_date"]
 
         if appointment_date <= timezone.now():
-            raise forms.ValidationError(
-                "Выберите дату и время в будущем."
-            )
+            raise forms.ValidationError("Выберите дату и время в будущем.")
 
         return appointment_date
 
     def clean(self):
         cleaned_data = super().clean()
 
-        specialist = cleaned_data.get(
-            "specialist"
-        )
+        specialist = cleaned_data.get("specialist")
 
-        service = cleaned_data.get(
-            "service"
-        )
+        service = cleaned_data.get("service")
 
-        appointment_date = cleaned_data.get(
-            "appointment_date"
-        )
+        appointment_date = cleaned_data.get("appointment_date")
 
-        if (
-            specialist
-            and service
-            and service.specialist_id
-            != specialist.pk
-        ):
+        if specialist and service and service.specialist_id != specialist.pk:
             self.add_error(
                 "service",
-                (
-                    "Эта услуга не принадлежит "
-                    "выбранному специалисту."
-                ),
+                ("Эта услуга не принадлежит " "выбранному специалисту."),
             )
 
         if specialist and appointment_date:
@@ -151,10 +106,7 @@ class BookingForm(forms.Form):
             if busy:
                 self.add_error(
                     "appointment_date",
-                    (
-                        "Это время уже занято. "
-                        "Выберите другое."
-                    ),
+                    ("Это время уже занято. " "Выберите другое."),
                 )
 
         return cleaned_data
@@ -179,18 +131,13 @@ class ReviewForm(forms.ModelForm):
                     (1, "1"),
                 )
             ),
-
             "text": forms.Textarea(
                 attrs={
                     "rows": 4,
-                    "placeholder": (
-                        "Расскажите о вашем опыте"
-                    ),
+                    "placeholder": ("Расскажите о вашем опыте"),
                 }
             ),
         }
-
-
 
 
 from django.contrib import messages
@@ -239,34 +186,15 @@ class HomeView(TemplateView):
         self,
         **kwargs,
     ):
-        context = super().get_context_data(
-            **kwargs
-        )
+        context = super().get_context_data(**kwargs)
 
         context.update(
-            specialists=(
-                Specialist.objects.filter(
-                    is_active=True
-                )
-            ),
-
+            specialists=(Specialist.objects.filter(is_active=True)),
             services=(
-                Service.objects.filter(
-                    is_active=True
-                )
-                .select_related("specialist")[:6]
+                Service.objects.filter(is_active=True).select_related("specialist")[:6]
             ),
-
-            reviews=(
-                Review.objects
-                .select_related("author")[:6]
-            ),
-
-            carousel_images=(
-                CarouselImage.objects.filter(
-                    is_active=True
-                )
-            ),
+            reviews=(Review.objects.select_related("author")[:6]),
+            carousel_images=(CarouselImage.objects.filter(is_active=True)),
         )
 
         return context
@@ -278,20 +206,12 @@ class ServiceListView(ListView):
     context_object_name = "services"
 
     def get_queryset(self):
-        queryset = (
-            Service.objects
-            .filter(is_active=True)
-            .select_related("specialist")
-        )
+        queryset = Service.objects.filter(is_active=True).select_related("specialist")
 
-        direction = self.request.GET.get(
-            "direction"
-        )
+        direction = self.request.GET.get("direction")
 
         if direction in {"neuro", "art"}:
-            queryset = queryset.filter(
-                service_type=direction
-            )
+            queryset = queryset.filter(service_type=direction)
 
         return queryset
 
@@ -301,11 +221,7 @@ class ServiceDetailView(DetailView):
     template_name = "main/service_detail.html"
     context_object_name = "service"
 
-    queryset = (
-        Service.objects
-        .filter(is_active=True)
-        .select_related("specialist")
-    )
+    queryset = Service.objects.filter(is_active=True).select_related("specialist")
 
 
 class SpecialistListView(ListView):
@@ -313,23 +229,15 @@ class SpecialistListView(ListView):
     template_name = "main/specialist_list.html"
     context_object_name = "specialists"
 
-    queryset = Specialist.objects.filter(
-        is_active=True
-    )
+    queryset = Specialist.objects.filter(is_active=True)
 
 
 class SpecialistDetailView(DetailView):
     model = Specialist
-    template_name = (
-        "main/specialist_detail.html"
-    )
+    template_name = "main/specialist_detail.html"
     context_object_name = "specialist"
 
-    queryset = (
-        Specialist.objects
-        .filter(is_active=True)
-        .prefetch_related("services")
-    )
+    queryset = Specialist.objects.filter(is_active=True).prefetch_related("services")
 
 
 class BookingView(
@@ -339,24 +247,15 @@ class BookingView(
     template_name = "main/booking.html"
     form_class = BookingForm
 
-    success_url = reverse_lazy(
-        "users:profile"
-    )
+    success_url = reverse_lazy("users:profile")
 
     def get_initial(self):
         initial = super().get_initial()
 
-        service_id = self.request.GET.get(
-            "service"
-        )
+        service_id = self.request.GET.get("service")
 
         service = Service.objects.filter(
-            pk=(
-                service_id
-                if service_id
-                and service_id.isdigit()
-                else None
-            ),
+            pk=(service_id if service_id and service_id.isdigit() else None),
             is_active=True,
         ).first()
 
@@ -371,71 +270,37 @@ class BookingView(
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
 
-        service_id = self.request.GET.get(
-            "service"
-        )
+        service_id = self.request.GET.get("service")
 
-        specialist_id = self.request.GET.get(
-            "specialist"
-        )
+        specialist_id = self.request.GET.get("specialist")
 
-        if (
-            service_id
-            and service_id.isdigit()
-        ):
+        if service_id and service_id.isdigit():
             service = Service.objects.filter(
                 pk=int(service_id),
                 is_active=True,
             ).first()
 
             if service:
-                specialist_id = (
-                    service.specialist_id
-                )
+                specialist_id = service.specialist_id
 
-        kwargs["specialist_id"] = (
-            specialist_id
-        )
+        kwargs["specialist_id"] = specialist_id
 
         return kwargs
 
     def form_valid(self, form):
-        service = form.cleaned_data[
-            "service"
-        ]
+        service = form.cleaned_data["service"]
 
-        appointment_type = (
-            form.cleaned_data[
-                "appointment_type"
-            ]
-        )
+        appointment_type = form.cleaned_data["appointment_type"]
 
         try:
             with transaction.atomic():
                 Appointment.objects.create(
                     client=self.request.user,
-
                     service=service,
-
-                    specialist=(
-                        service.specialist
-                    ),
-
-                    appointment_date=(
-                        form.cleaned_data[
-                            "appointment_date"
-                        ]
-                    ),
-
-                    appointment_type=(
-                        appointment_type
-                    ),
-
-                    price_at_booking=(
-                        service.price_for_type(
-                            appointment_type
-                        )
-                    ),
+                    specialist=(service.specialist),
+                    appointment_date=(form.cleaned_data["appointment_date"]),
+                    appointment_type=(appointment_type),
+                    price_at_booking=(service.price_for_type(appointment_type)),
                 )
 
         except IntegrityError:
@@ -452,10 +317,7 @@ class BookingView(
 
         messages.success(
             self.request,
-            (
-                "Запись создана и ожидает "
-                "подтверждения."
-            ),
+            ("Запись создана и ожидает " "подтверждения."),
         )
 
         return super().form_valid(form)
@@ -467,18 +329,13 @@ class ReviewListView(ListView):
     context_object_name = "reviews"
     paginate_by = 10
 
-    queryset = (
-        Review.objects
-        .select_related("author")
-    )
+    queryset = Review.objects.select_related("author")
 
     def get_context_data(
         self,
         **kwargs,
     ):
-        context = super().get_context_data(
-            **kwargs
-        )
+        context = super().get_context_data(**kwargs)
 
         context["form"] = ReviewForm()
 
@@ -491,13 +348,9 @@ class ReviewListView(ListView):
         **kwargs,
     ):
         if not request.user.is_authenticated:
-            login_url = reverse_lazy(
-                "users:login"
-            )
+            login_url = reverse_lazy("users:login")
 
-            return redirect(
-                f"{login_url}?next={request.path}"
-            )
+            return redirect(f"{login_url}?next={request.path}")
 
         form = ReviewForm(request.POST)
 
@@ -508,10 +361,7 @@ class ReviewListView(ListView):
 
             messages.success(
                 request,
-                (
-                    "Спасибо! Ваш отзыв "
-                    "опубликован."
-                ),
+                ("Спасибо! Ваш отзыв " "опубликован."),
             )
 
             return redirect("main:reviews")
@@ -521,9 +371,7 @@ class ReviewListView(ListView):
         context = self.get_context_data()
         context["form"] = form
 
-        return self.render_to_response(
-            context
-        )
+        return self.render_to_response(context)
 
 
 class ContactView(TemplateView):
@@ -531,17 +379,10 @@ class ContactView(TemplateView):
 
 
 def services_api(request):
-    specialist_id = request.GET.get(
-        "specialist"
-    )
+    specialist_id = request.GET.get("specialist")
 
-    if (
-        not specialist_id
-        or not specialist_id.isdigit()
-    ):
-        return JsonResponse(
-            {"services": []}
-        )
+    if not specialist_id or not specialist_id.isdigit():
+        return JsonResponse({"services": []})
 
     services = Service.objects.filter(
         specialist_id=int(specialist_id),
@@ -563,21 +404,13 @@ def services_api(request):
             {
                 "id": service.pk,
                 "name": service.name,
-                "base_price": str(
-                    service.base_price
-                ),
-                "trial_price": str(
-                    trial_price
-                ),
-                "duration": (
-                    service.duration_minutes
-                ),
+                "base_price": str(service.base_price),
+                "trial_price": str(trial_price),
+                "duration": (service.duration_minutes),
             }
         )
 
-    return JsonResponse(
-        {"services": data}
-    )
+    return JsonResponse({"services": data})
 
 
 @login_required
@@ -585,29 +418,19 @@ def services_api(request):
 def cancel_appointment(request, pk):
     appointment = get_object_or_404(
         Appointment,
-
         pk=pk,
-
         client=request.user,
-
-        appointment_date__gt=(
-            timezone.now()
-        ),
+        appointment_date__gt=(timezone.now()),
     )
 
-    if (
-        appointment.status
-        == Appointment.Status.CANCELLED
-    ):
+    if appointment.status == Appointment.Status.CANCELLED:
         messages.info(
             request,
             "Эта запись уже отменена.",
         )
 
     else:
-        appointment.status = (
-            Appointment.Status.CANCELLED
-        )
+        appointment.status = Appointment.Status.CANCELLED
 
         appointment.save(
             update_fields=(
@@ -618,15 +441,10 @@ def cancel_appointment(request, pk):
 
         messages.success(
             request,
-            (
-                "Запись отменена. "
-                "Слот снова доступен."
-            ),
+            ("Запись отменена. " "Слот снова доступен."),
         )
 
-    return redirect(
-        "users:profile"
-    )
+    return redirect("users:profile")
 
 
 def bad_request(request, exception):
@@ -666,3 +484,18 @@ def server_error(request):
         status=500,
     )
 
+
+class ServiceForm(forms.ModelForm):
+    class Meta:
+        model = Service
+        fields = (
+            "name",
+            "specialist",
+            "description",
+            "base_price",
+            "trial_price",
+            "duration_minutes",
+            "service_type",
+            "is_active",
+            "order",
+        )

@@ -9,11 +9,7 @@ from django.urls import reverse
 
 
 class Direction(models.TextChoices):
-<<<<<<< HEAD
     GESTALT = "gestalt", "Гештальт-терапия"
-=======
-    NEUROPSYCHOLOGY = "neuro", "Нейропсихология"
->>>>>>> 155416ae4134da1359fbc9c62c42e06073423327
     ART_THERAPY = "art", "Арт-терапия"
 
 
@@ -21,11 +17,7 @@ class SiteSettings(models.Model):
     site_name = models.CharField(
         "Название сайта",
         max_length=120,
-<<<<<<< HEAD
         default="Гештальт и Арт-Терапия",
-=======
-        default="НейроАрт Терапия",
->>>>>>> 155416ae4134da1359fbc9c62c42e06073423327
     )
     tagline = models.CharField(
         "Краткое описание",
@@ -145,7 +137,6 @@ class Service(models.Model):
         super().clean()
         if self.specialist_id and self.service_type != self.specialist.direction:
             raise ValidationError(
-<<<<<<< HEAD
                 {
                     "service_type": "Тип услуги должен совпадать с направлением специалиста."
                 }
@@ -156,13 +147,6 @@ class Service(models.Model):
             appointment_type == Appointment.AppointmentType.PROBE
             and self.trial_price is not None
         ):
-=======
-                {"service_type": "Тип услуги должен совпадать с направлением специалиста."}
-            )
-
-    def price_for_type(self, appointment_type: str) -> Decimal:
-        if appointment_type == Appointment.AppointmentType.PROBE and self.trial_price is not None:
->>>>>>> 155416ae4134da1359fbc9c62c42e06073423327
             return self.trial_price
         return self.base_price
 
@@ -228,17 +212,6 @@ class Appointment(models.Model):
     def __str__(self):
         return f"{self.client} — {self.service.name} — {self.appointment_date:%d.%m.%Y %H:%M}"
 
-<<<<<<< HEAD
-    
-=======
-    def clean(self):
-        super().clean()
-        if self.service_id:
-            if self.specialist_id and self.specialist_id != self.service.specialist_id:
-                raise ValidationError({"service": "Услуга не принадлежит выбранному специалисту."})
-            self.specialist = self.service.specialist
->>>>>>> 155416ae4134da1359fbc9c62c42e06073423327
-
     def save(self, *args, **kwargs):
         if self.service_id:
             self.specialist_id = self.service.specialist_id
@@ -292,7 +265,3 @@ class CarouselImage(models.Model):
     def __str__(self):
         title = self.title or f"Фото #{self.pk}"
         return f"{title} — {self.get_placement_display()}"
-<<<<<<< HEAD
-=======
-
->>>>>>> 155416ae4134da1359fbc9c62c42e06073423327
